@@ -1,0 +1,6 @@
+{
+  "defaultTimeOut": 120000,
+  "hookTimeOut": 60000,
+  "settleDelay": 25000,
+  "debounceDelay": 1500
+}

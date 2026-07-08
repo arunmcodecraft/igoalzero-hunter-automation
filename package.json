@@ -1,0 +1,62 @@
+{
+  "name": "play-ts-cucumber",
+  "version": "1.0.0",
+  "description": "Playwright Cucumber TS framework - The easiest way to learn",
+  "main": "index.js",
+  "scripts": {
+    "pretest": "node ./node_modules/ts-node/dist/bin.js src/helper/report/init.ts",
+    "test": "cucumber-js --config=config/cucumber.js",
+    "posttest": "node ./node_modules/ts-node/dist/bin.js src/helper/report/report.ts",
+    "test:failed": "cucumber-js -p rerun @rerun.txt || true && node ./node_modules/ts-node/dist/bin.js src/helper/report/report.ts",
+    "test:all": "cross-env ENV=STG node ./node_modules/ts-node/dist/bin.js src/helper/report/runCucumberWithReport.ts",
+    "test:smoke": "cross-env ENV=STG TAGS=\"--tags @smoke\" node ./node_modules/ts-node/dist/bin.js src/helper/report/runCucumberWithReport.ts",
+    "test:regression": "cross-env ENV=STG TAGS=\"--tags @regression\" node ./node_modules/ts-node/dist/bin.js src/helper/report/runCucumberWithReport.ts",
+    "test:staging": "cross-env ENV=STG node ./node_modules/ts-node/dist/bin.js src/helper/report/runCucumberWithReport.ts",
+    "test:sanity": "cross-env ENV=PRD TAGS=\"--tags @sanity\" node ./node_modules/ts-node/dist/bin.js src/helper/report/runCucumberWithReport.ts",
+    "test:key": "cross-env ENV=STG node ./node_modules/ts-node/dist/bin.js src/helper/report/runCucumberWithReport.ts",
+    "test:key:prd": "cross-env ENV=PRD node ./node_modules/ts-node/dist/bin.js src/helper/report/runCucumberWithReport.ts",
+    "test:inprogress": "cross-env HEADLESS=false ENV=STG TAGS=\"--tags @inprogress\" node ./node_modules/ts-node/dist/bin.js src/helper/report/runCucumberWithReport.ts",
+    "lint": "eslint 'src/**/*.ts'",
+    "lint:fix": "eslint 'src/**/*.ts' --fix",
+    "format": "prettier --write 'src/**/*.ts'",
+    "format:check": "prettier --check 'src/**/*.ts'",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "cucumber",
+    "cucumber - TS",
+    "playwright-cucumber"
+  ],
+  "author": "Continental QA",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.8.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.59.1",
+    "@types/fs-extra": "^11.0.4",
+    "@typescript-eslint/eslint-plugin": "^8.58.2",
+    "@typescript-eslint/parser": "^8.58.2",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.0.3",
+    "eslint": "^10.2.0",
+    "eslint-config-prettier": "^10.1.8",
+    "fs-extra": "^11.1.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "multiple-cucumber-html-reporter": "^3.10.0",
+    "prettier": "^3.8.3",
+    "ts-node": "^10.9.1",
+    "typescript": "~5.8.0",
+    "typescript-eslint": "^8.58.2",
+    "winston": "^3.8.2"
+  },
+  "dependencies": {
+    "csv-parse": "^6.1.0"
+  },
+  "lint-staged": {
+    "src/**/*.ts": [
+      "prettier --write",
+      "eslint --fix"
+    ]
+  }
+}

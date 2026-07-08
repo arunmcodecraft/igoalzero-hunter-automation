@@ -1,0 +1,19 @@
+{
+  "cucumber.glue": [
+    "src/test/steps/**/*.ts",
+    "src/support/customTypes.ts"
+  ],
+  "cucumber.features": [
+    "src/test/features/**/*.feature"
+  ],
+  "cucumber.parameterTypes": [
+    {
+      "name": "jObj",
+      "regexp": "\\{[^{}]+\\}|<\\w+>"
+    },
+    {
+      "name": "list",
+      "regexp": "[^\"]+"
+    }
+  ]
+}
